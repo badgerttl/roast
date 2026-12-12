@@ -1,0 +1,24 @@
+name: Build Roast preview
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test session logic
+        run: ./test.sh
+      - name: Build and verify universal preview
+        run: ./package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Roast-universal-preview
+          path: dist/*
+          if-no-files-found: error

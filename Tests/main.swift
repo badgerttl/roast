@@ -1,0 +1,45 @@
+import Foundation
+let now = Date(timeIntervalSince1970: 100)
+var s = Session()
+var p = Preferences()
+let a = Rule(id: "a", name: "Editor", path: "")
+let b = Rule(id: "b", name: "Player", path: "", custom: true, options: Options(display: true))
+p.rules = [a,b]
+let running: Set<String> = ["a","b"]
+func protect(_ ac: Bool = true, _ battery: Int = 100) -> Options? {
+    s.protections(p, rules: s.active(p, running), ac: ac, battery: battery)
+}
+s.start(60, now: now)
+precondition(protect()?.display == true)
+precondition(s.expire(now.addingTimeInterval(61)))
+precondition(protect()?.display == true)
+s.suppressed.insert("b")
+precondition(protect()?.display == false)
+precondition(protect(false, 19) == nil && protect(false, 20) != nil)
+p.policy = .plugged
+precondition(protect(false) == nil && protect() != nil)
+p.policy = .always
+precondition(protect(false, 1) != nil)
+s.suppressed = running
+precondition(protect() == nil)
+s.start(120, now: now)
+s.pauseOrResume(now.addingTimeInterval(20))
+precondition(s.remaining(now.addingTimeInterval(300)) == 100 && protect() == nil)
+s.pauseOrResume(now.addingTimeInterval(400))
+precondition(s.duration == 120 && s.remaining(now.addingTimeInterval(450)) == 50)
+s.start(nil, now: now)
+precondition(s.indefinite && !s.timed && protect() != nil)
+s.stop()
+precondition(protect() == nil)
+s.suppressed.formIntersection(["a"])
+precondition(protect()?.display == true)
+let restored = try JSONDecoder().decode(Preferences.self, from: JSONEncoder().encode(p))
+precondition(restored == p)
+print("Session, rule, battery and preference checks passed")
+let power = Power()
+print("Power source", powerSource())
+precondition(power.apply(Options(display: true, disk: true)) == nil)
+precondition(power.held.count == 3)
+precondition(power.apply(Options()) == nil && power.held.count == 1)
+precondition(power.apply(nil) == nil && power.held.isEmpty)
+print("Power assertion checks passed")

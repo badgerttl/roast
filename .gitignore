@@ -1,0 +1,25 @@
+.build/
+Brew.app/
+.DS_Store
+Roast.app/
+Pulse.app/
+Beacon.app/
+Grove.app/
+Chord.app/
+Steep.app/
+Scratch.app/
+
+# Generated products and local signing material
+/dist/
+*.app/
+*.dSYM/
+*.p12
+*.pfx
+*.cer
+*.key
+*.pem
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+/docs/*.png
