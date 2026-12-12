@@ -13,7 +13,10 @@ case "${1:-}" in
 esac
 mkdir -p dist
 MAC_SIGNING_IDENTITY=- ./roast.sh --universal
-lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/Roast"
+architectures=$(lipo -archs "$app/Contents/MacOS/Roast")
+for required in arm64 x86_64; do
+  [[ " $architectures " == *" $required "* ]] || { echo "Missing $required" >&2; exit 1; }
+done
 if [[ "$tag" == release ]]; then
   codesign --force --options runtime --timestamp --sign "$DEVELOPER_ID_APPLICATION" "$app"
   ditto -c -k --keepParent "$app" .build/notarize.zip
