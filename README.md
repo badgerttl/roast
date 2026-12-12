@@ -2,7 +2,19 @@
 
 # Roast
 
-Roast puts a scratchpad, timers, shortcuts, favorite folders and live system activity behind one coffee bean in the Mac menu bar.
+Roast is a native macOS menu bar app for quick notes, reminders, keep-awake controls, favorite folders, keyboard shortcuts, and live system and network monitoring.
+
+Click the coffee bean to open Roast. Each tool has its own detail view, and Scratch can also float above other windows.
+
+| Tool | What you can do |
+| --- | --- |
+| **Brew** | Keep your Mac awake manually, for a set time, or while selected apps are open. |
+| **Steep** | Set named reminders, choose a chime, and see the next countdown beside the bean. |
+| **Scratch** | Write Markdown notes, highlight code, browse clipboard history, and convert text locally. |
+| **Stash** | Pin favorite folders, browse subfolders, and open files without starting in Finder. |
+| **Press** | Search keyboard shortcuts for macOS, Roast, and the active app. |
+| **Pulse** | See CPU, memory, and disk activity by process. |
+| **Beacon** | Track network speeds, latency, per-process traffic, and local TCP listeners. |
 
 ## Get started
 
@@ -20,6 +32,8 @@ open Roast.app
 Quit any previous copy before rebuilding. The local build uses the configured signing identity or falls back to ad hoc signing. See [Build and distribution](docs/distribution.md) for packaging, testing and signing.
 
 ## Quick controls
+
+- Click a folder in Stash to open it in Finder. Use the arrow to browse inside Roast. Drag favorites to reorder them, and enable Show Files to include files.
 
 - Control–Option–R opens Roast. Right-click the bean and choose Keyboard Shortcuts to assign Control–Option letters for each tool. Hover over a tool to see its shortcut. Right-click the bean to change the key, show or hide Brew, or switch the default audio input and output.
 - Control–Option–K opens Press. With Accessibility access, it reads keyboard equivalents from the last active app’s menus when you open it. The App menus selector lets you choose another running app.
