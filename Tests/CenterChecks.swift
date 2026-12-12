@@ -183,6 +183,23 @@ func verifyCenter() {
     delegate.addAudio(menu)
     precondition(menu.items.prefix(2).allSatisfy { ($0.submenu?.numberOfItems ?? 0) > 0 })
     let scratch = delegate.scratch
+    let rules = ["Mail", "Music", "Notes"].map { Rule(id: $0, name: $0, path: "") }
+    precondition(CenterView.orderedApps(rules, priority: []) == rules)
+    precondition(CenterView.orderedApps(rules, priority: ["Notes"]) == [rules[2], rules[0], rules[1]])
+    delegate.page = "Scratch"
+    delegate.panelOpen = true
+    scratch.tab = .tools
+    scratch.conversions.mode = .jwt
+    precondition(scratch.clipboardPaused)
+    delegate.panelOpen = false
+    precondition(!scratch.clipboardPaused)
+    delegate.panelOpen = true
+    precondition(scratch.clipboardPaused)
+    delegate.page = ""
+    precondition(!scratch.clipboardPaused)
+    delegate.panelOpen = false
+    scratch.tab = .note
+    scratch.conversions.mode = .base64
     precondition(!scratch.capture)
     scratch.remember("ignored")
     precondition(scratch.clips.isEmpty)

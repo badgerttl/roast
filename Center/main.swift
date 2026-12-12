@@ -80,11 +80,14 @@ struct CenterView: View {
     final class Disclosure: ObservableObject {
         @Published var expanded = false
     }
+    static func orderedApps(_ rules: [Rule], priority: [String]) -> [Rule] {
+        guard !priority.isEmpty else { return rules }
+        func rank(_ rule: Rule) -> Int { priority.firstIndex(of: rule.name) ?? priority.count }
+        return rules.sorted { rank($0) < rank($1) }
+    }
     var apps: [Rule] {
         guard brew.active && !host.external else { return [] }
-        let priority = ["Herdr", "ChatGPT", "Grok Bot"]
-        func rank(_ rule: Rule) -> Int { priority.firstIndex(of: rule.name) ?? priority.count }
-        return brew.rules.sorted { rank($0) < rank($1) }
+        return Self.orderedApps(brew.rules, priority: UserDefaults.standard.stringArray(forKey: "BrewPriority") ?? [])
     }
     func appIcon(_ rule: Rule) -> some View {
         Image(nsImage: NSWorkspace.shared.icon(forFile: rule.path))
@@ -292,10 +295,10 @@ func roastBean() -> NSImage {
 }
 
 final class Delegate: NSObject, NSApplicationDelegate, ObservableObject, NSPopoverDelegate {
-    @Published var panelOpen = false
+    @Published var panelOpen = false { didSet { scratch.panelVisible = panelOpen && page == "Scratch" } }
     func popoverDidShow(_ notification: Notification) { panelOpen = true }
     func popoverDidClose(_ notification: Notification) { panelOpen = false }
-    @Published var page = ""
+    @Published var page = "" { didSet { scratch.panelVisible = panelOpen && page == "Scratch" } }
     @Published var external = false
     let monitor = MonitorTool(), timer = SteepTool(), brew = Model()
     let scratch = ScratchTool(), grove = GroveTool(), chord = ChordTool()
