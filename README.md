@@ -60,3 +60,7 @@ Quit any previous copy before rebuilding. The local build uses the configured si
 ## Project layout
 
 The combined app starts in `Center/main.swift`. The folders `Sources`, `Individual` and `Roast` contain shared components. Older standalone and dashboard builds are documented in [legacy builds](docs/legacy-builds.md). The supported combined build is `./roast.sh`.
+
+## License
+
+Roast is available under the [MIT License](LICENSE).
